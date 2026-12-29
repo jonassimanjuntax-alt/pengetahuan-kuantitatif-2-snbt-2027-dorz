@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .math-var {
+    font-family: "STIX Two Math", "Cambria Math", "Georgia", serif;
+    font-style: italic;
+  }
+
+  .math-expr {
+    font-family: "STIX Two Math", "Cambria Math", "Georgia", serif;
+  }
+}
+
+/* Lightweight mechanical wave animated outline for question boxes */
+@property --wave-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes mechanical-wave-spin {
+  to {
+    --wave-angle: 360deg;
+  }
+}
+
+@keyframes wave-pulse-soft {
+  0%, 100% {
+    opacity: 0.42;
+  }
+  50% {
+    opacity: 0.72;
+  }
+}
+
+@keyframes subtle-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+@layer components {
+  .question-wave-frame {
+    position: relative;
+    border-radius: 1.25rem;
+    padding: 2px;
+    background: conic-gradient(
+      from var(--wave-angle),
+      #06b6d4 0deg,
+      #2563eb 75deg,
+      #6366f1 140deg,
+      #0ea5e9 210deg,
+      #8b5cf6 270deg,
+      #22d3ee 320deg,
+      #06b6d4 360deg
+    );
+    animation: mechanical-wave-spin 8.5s linear infinite;
+    box-shadow:
+      0 14px 34px -16px rgba(37, 99, 235, 0.32),
+      0 0 0 1px rgba(6, 182, 212, 0.14),
+      0 0 22px -6px rgba(6, 182, 212, 0.28);
+  }
+
+  .question-wave-inner {
+    position: relative;
+    border-radius: calc(1.25rem - 2px);
+    background-color: #ffffff;
+  }
+
+  .stimulus-frame {
+    border-radius: 1.125rem;
+    border: 1px solid rgba(14, 165, 233, 0.28);
+    background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+    box-shadow: 0 8px 24px -16px rgba(11, 27, 59, 0.14);
+  }
+}
+
+.cover-math-float {
+  animation: subtle-float 7s ease-in-out infinite;
+}
+
+.cover-curve-flow {
+  stroke-dasharray: 8 4;
+  animation: dash-flow 3.2s linear infinite;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .question-wave-frame,
+  .question-wave-frame::before,
+  .cover-math-float,
+  .cover-curve-flow {
+    animation: none !important;
+  }
+}
+
+/* Fallback for browsers without @property support */
+@supports not (background: conic-gradient(from 0deg, red, blue)) {
+  .question-wave-frame {
+    background: linear-gradient(135deg, #06b6d4, #2563eb, #7c3aed);
+  }
+}
+
+/* Crisp custom scrollbars */
+.slim-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.slim-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.slim-scroll::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.18);
+  border-radius: 9999px;
+}
+.slim-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(37, 99, 235, 0.38);
+}
+
+/* Modal entrance animation */
+@keyframes modal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.animate-modal-rise {
+  animation: modal-rise 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
